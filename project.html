@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini RPG Game</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #1e1e1e;
+            color: white;
+        }
+
+        .game-box {
+            width: 300px;
+            margin: 80px auto;
+            padding: 20px;
+            background: #2c2c2c;
+            border-radius: 10px;
+            box-shadow: 0 0 10px black;
+        }
+
+        button {
+            width: 100px;
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .bar {
+            height: 20px;
+            background: red;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game-box">
+    <h2>⚔️ Mini RPG Battle</h2>
+
+    <p>Player HP: <span id="pHp">100</span></p>
+    <div class="bar" id="pBar"></div>
+
+    <p>Monster HP: <span id="mHp">100</span></p>
+    <div class="bar" id="mBar"></div>
+
+    <button onclick="attack()">Attack</button>
+    <button onclick="heal()">Heal</button>
+    <button onclick="resetGame()">Reset</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+    let playerHP = 100;
+    let monsterHP = 100;
+
+    function updateUI() {
+        document.getElementById("pHp").innerText = playerHP;
+        document.getElementById("mHp").innerText = monsterHP;
+
+        document.getElementById("pBar").style.width = playerHP + "%";
+        document.getElementById("mBar").style.width = monsterHP + "%";
+    }
+
+    function attack() {
+        if (playerHP <= 0 || monsterHP <= 0) return;
+
+        let damageToMonster = Math.floor(Math.random() * 20) + 5;
+        let damageToPlayer = Math.floor(Math.random() * 15) + 5;
+
+        monsterHP -= damageToMonster;
+        playerHP -= damageToPlayer;
+
+        checkStatus();
+        updateUI();
+
+        document.getElementById("message").innerText =
+            "You hit " + damageToMonster + " damage!";
+    }
+
+    function heal() {
+        if (playerHP <= 0 || monsterHP <= 0) return;
+
+        let healAmount = Math.floor(Math.random() * 15) + 5;
+        playerHP += healAmount;
+
+        if (playerHP > 100) playerHP = 100;
+
+        monsterHP -= 10;
+
+        checkStatus();
+        updateUI();
+
+        document.getElementById("message").innerText =
+            "You healed " + healAmount + " HP!";
+    }
+
+    function checkStatus() {
+        if (monsterHP <= 0) {
+            monsterHP = 0;
+            alert("You Win!");
+        }
+
+        if (playerHP <= 0) {
+            playerHP = 0;
+            alert("You Lose!");
+        }
+    }
+
+    function resetGame() {
+        playerHP = 100;
+        monsterHP = 100;
+        updateUI();
+        document.getElementById("message").innerText = "";
+    }
+
+    updateUI();
+</script>
+
+</body>
+</html>
